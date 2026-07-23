@@ -1,0 +1,491 @@
+/* ---------- Windows 98 Tube98 theme ---------- */
+
+@font-face {
+  font-family: "PixelSans";
+  src: local("Tahoma"), local("MS Sans Serif"), local("Arial");
+}
+
+:root {
+  --win-gray: #c0c0c0;
+  --win-gray-dark: #808080;
+  --win-gray-darker: #404040;
+  --win-white: #ffffff;
+  --win-blue-title-l: #1084d0;
+  --win-blue-title-r: #0a246a;
+  --win-black: #000000;
+  --win-text: #000000;
+  --win-btn-face: #c0c0c0;
+  --win-highlight: #000080;
+  --win-desktop-bg: #008080;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Tahoma", "MS Sans Serif", Arial, sans-serif;
+  font-size: 13px;
+  background: var(--win-desktop-bg);
+  color: var(--win-text);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.desktop {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ---------- Window chrome ---------- */
+
+.window {
+  width: 100%;
+  max-width: 760px;
+  background: var(--win-gray);
+  border: 2px solid var(--win-white);
+  border-right-color: var(--win-gray-darker);
+  border-bottom-color: var(--win-gray-darker);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.title-bar {
+  background: linear-gradient(90deg, var(--win-blue-title-r), var(--win-blue-title-l));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 4px 3px 6px;
+  font-weight: bold;
+  font-size: 13px;
+  user-select: none;
+}
+
+.title-bar-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.title-icon {
+  margin-right: 4px;
+}
+
+.title-bar-controls {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.tb-btn {
+  width: 18px;
+  height: 16px;
+  background: var(--win-gray);
+  border: 1px solid var(--win-white);
+  border-right-color: var(--win-gray-darker);
+  border-bottom-color: var(--win-gray-darker);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tb-btn:active {
+  border-color: var(--win-gray-darker) var(--win-white) var(--win-white) var(--win-gray-darker);
+}
+
+.menu-bar {
+  background: var(--win-gray);
+  border-bottom: 1px solid var(--win-gray-dark);
+  padding: 3px 6px;
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+}
+
+.menu-bar span {
+  cursor: default;
+}
+
+.window-body {
+  padding: 10px;
+}
+
+.status-bar {
+  display: flex;
+  border-top: 1px solid var(--win-white);
+  padding: 2px 4px;
+  gap: 6px;
+}
+
+.status-bar-cell {
+  flex: 1;
+  border: 1px solid var(--win-gray-dark);
+  border-top-color: var(--win-gray-darker);
+  border-left-color: var(--win-gray-darker);
+  padding: 2px 6px;
+  font-size: 11px;
+  background: var(--win-gray);
+}
+
+#clock {
+  flex: 0 0 auto;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ---------- Groupboxes (fieldset) ---------- */
+
+.group {
+  border: 1px solid var(--win-gray-darker);
+  border-top-color: var(--win-white);
+  border-left-color: var(--win-white);
+  box-shadow: inset -1px -1px 0 var(--win-white);
+  margin: 0 0 12px 0;
+  padding: 10px 10px 12px 10px;
+}
+
+.group legend {
+  padding: 0 4px;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* ---------- Inputs & buttons ---------- */
+
+.url-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.text-input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 4px 6px;
+  font-family: inherit;
+  font-size: 13px;
+  border: 2px solid var(--win-gray-darker);
+  border-top-color: var(--win-gray-dark);
+  border-left-color: var(--win-gray-dark);
+  background: #fff;
+  box-shadow: inset 1px 1px 0 var(--win-gray-darker);
+}
+
+.text-input:focus {
+  outline: 1px dotted #000;
+  outline-offset: -3px;
+}
+
+.win98-btn {
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--win-gray);
+  border: 2px solid var(--win-white);
+  border-right-color: var(--win-gray-darker);
+  border-bottom-color: var(--win-gray-darker);
+  padding: 5px 14px;
+  cursor: pointer;
+  color: #000;
+  white-space: nowrap;
+}
+
+.win98-btn:active {
+  border-color: var(--win-gray-darker) var(--win-white) var(--win-white) var(--win-gray-darker);
+  padding: 6px 13px 4px 15px;
+}
+
+.win98-btn:disabled {
+  color: #808080;
+  cursor: default;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+.primary-btn {
+  font-weight: bold;
+}
+
+.win98-btn.small {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+/* ---------- Error / loading ---------- */
+
+.error-box {
+  margin-top: 8px;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid var(--win-gray-darker);
+  color: #800000;
+  font-size: 12px;
+}
+
+.loading-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--win-gray-darker);
+  border-top-color: var(--win-white);
+  border-left-color: var(--win-white);
+  margin-bottom: 12px;
+}
+
+.hourglass {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+/* ---------- Preview ---------- */
+
+.preview-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.thumb {
+  width: 160px;
+  height: 90px;
+  object-fit: cover;
+  border: 2px solid var(--win-gray-darker);
+  border-top-color: var(--win-white);
+  border-left-color: var(--win-white);
+  background: #000;
+  flex-shrink: 0;
+}
+
+.preview-info {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.field-line {
+  font-size: 12px;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+.field-label {
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+/* ---------- Tabs ---------- */
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 0;
+}
+
+.tab-btn {
+  font-family: inherit;
+  font-size: 12px;
+  background: var(--win-gray);
+  border: 2px solid var(--win-white);
+  border-right-color: var(--win-gray-darker);
+  border-bottom: none;
+  padding: 5px 12px;
+  cursor: pointer;
+  position: relative;
+  top: 1px;
+}
+
+.tab-btn.active {
+  background: var(--win-gray);
+  font-weight: bold;
+  border-bottom: 2px solid var(--win-gray);
+  z-index: 2;
+}
+
+/* ---------- List view table ---------- */
+
+.list-view-wrapper {
+  border: 2px solid var(--win-gray-darker);
+  border-top-color: var(--win-white);
+  border-left-color: var(--win-white);
+  background: #fff;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.list-view {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.list-view thead th {
+  position: sticky;
+  top: 0;
+  background: var(--win-gray);
+  border: 1px solid var(--win-gray-dark);
+  border-top-color: var(--win-white);
+  border-left-color: var(--win-white);
+  padding: 4px 6px;
+  text-align: left;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.list-view tbody td {
+  padding: 5px 6px;
+  border-bottom: 1px solid #e0e0e0;
+  vertical-align: middle;
+}
+
+.list-view tbody tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+.list-view tbody tr:hover {
+  background: var(--win-highlight);
+  color: #fff;
+}
+
+.qual-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #ffff99;
+  border: 1px solid var(--win-gray-darker);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.status-bar-msg {
+  margin-top: 10px;
+  padding: 6px 8px;
+  background: #fff;
+  border: 1px solid var(--win-gray-darker);
+  font-size: 12px;
+}
+
+.status-ok {
+  color: #006400;
+}
+
+.status-err {
+  color: #800000;
+}
+
+/* ---------- Responsive: tablet ---------- */
+
+@media (max-width: 700px) {
+  .window {
+    max-width: 100%;
+  }
+
+  .desktop {
+    padding: 10px 6px;
+  }
+
+  .preview-row {
+    flex-direction: column;
+  }
+
+  .preview-info {
+    flex: none;
+    width: 100%;
+  }
+
+  .thumb {
+    width: 100%;
+    height: auto;
+    max-height: 180px;
+  }
+}
+
+/* ---------- Responsive: mobile ---------- */
+
+@media (max-width: 480px) {
+  body {
+    font-size: 12px;
+  }
+
+  .desktop {
+    padding: 4px 2px;
+  }
+
+  .window-body {
+    padding: 6px;
+  }
+
+  .group {
+    margin-bottom: 8px;
+    padding: 7px 7px 8px;
+    min-width: 0;
+  }
+
+  .url-row {
+    flex-direction: column;
+  }
+
+  .text-input {
+    flex: none;
+    width: 100%;
+    height: 30px;
+  }
+
+  .win98-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .preview-row {
+    gap: 7px;
+  }
+
+  .thumb {
+    max-height: 155px;
+  }
+
+  .field-line {
+    margin-bottom: 4px;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .title-bar-text {
+    font-size: 11px;
+  }
+
+  .list-view {
+    font-size: 11px;
+  }
+
+  .list-view-wrapper {
+    max-height: 220px;
+  }
+
+  .field-line {
+    font-size: 11px;
+  }
+}

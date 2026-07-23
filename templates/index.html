@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tube98 - YouTube Downloader</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/win98.css') }}">
+</head>
+<body>
+
+<div class="desktop">
+
+  <div class="window" id="mainWindow">
+    <div class="title-bar">
+      <div class="title-bar-text">
+        <span class="title-icon">▶</span> Tube98.exe - YouTube Video Downloader
+      </div>
+      <div class="title-bar-controls">
+        <button class="tb-btn" aria-label="Minimize">_</button>
+        <button class="tb-btn" aria-label="Maximize">□</button>
+        <button class="tb-btn tb-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+
+    <div class="menu-bar">
+      <span>File</span><span>Edit</span><span>View</span><span>Help</span>
+    </div>
+
+    <div class="window-body">
+
+      <fieldset class="group">
+        <legend>Step 1: Paste YouTube Link</legend>
+        <div class="url-row">
+          <input type="text" id="urlInput" class="text-input" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+          <button id="fetchBtn" class="win98-btn primary-btn">Get Video Info</button>
+        </div>
+        <div id="errorBox" class="error-box hidden"></div>
+      </fieldset>
+
+      <div id="loadingBox" class="loading-box hidden">
+        <img src="{{ url_for('static', filename='img/hourglass.svg') }}" alt="loading" class="hourglass">
+        <span id="loadingText">Reading video information...</span>
+      </div>
+
+      <div id="resultBox" class="result-box hidden">
+
+        <fieldset class="group">
+          <legend>Video Preview</legend>
+          <div class="preview-row">
+            <img id="thumbImg" class="thumb" src="" alt="thumbnail">
+            <div class="preview-info">
+              <div class="field-line"><span class="field-label">Title:</span> <span id="vidTitle"></span></div>
+              <div class="field-line"><span class="field-label">Channel:</span> <span id="vidUploader"></span></div>
+              <div class="field-line"><span class="field-label">Duration:</span> <span id="vidDuration"></span></div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Step 2: Choose Quality</legend>
+
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="video">Video (with audio)</button>
+            <button class="tab-btn" data-tab="audio">Audio Only</button>
+          </div>
+
+          <div class="list-view-wrapper">
+            <table class="list-view" id="videoTable">
+              <thead>
+                <tr>
+                  <th>Resolution</th>
+                  <th>FPS</th>
+                  <th>Format</th>
+                  <th>Audio?</th>
+                  <th>Size</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="videoTableBody"></tbody>
+            </table>
+
+            <table class="list-view hidden" id="audioTable">
+              <thead>
+                <tr>
+                  <th>Bitrate</th>
+                  <th>Format</th>
+                  <th>Size</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="audioTableBody"></tbody>
+            </table>
+          </div>
+        </fieldset>
+
+      </div>
+
+      <div id="downloadStatus" class="status-bar-msg hidden"></div>
+
+    </div>
+
+    <div class="status-bar">
+      <div class="status-bar-cell">Ready</div>
+      <div class="status-bar-cell" id="clock">--:--</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
