@@ -18,17 +18,21 @@ Tube98 uses Flask for the web app and
 
 ## Requirements
 
-- Python 3.9 or newer
+- Python 3.10 or newer
 - [FFmpeg](https://ffmpeg.org/download.html) on your `PATH`
+- A supported JavaScript runtime such as
+  [Deno](https://docs.deno.com/runtime/getting_started/installation/)
 
 FFmpeg is required when YouTube supplies video and audio as separate streams,
-which is common for higher resolutions.
+which is common for higher resolutions. A JavaScript runtime is required for
+full YouTube extraction support in current yt-dlp releases.
 
 Check that both programs are available:
 
 ```powershell
 python --version
 ffmpeg -version
+deno --version
 ```
 
 ## Setup on Windows
@@ -63,6 +67,25 @@ python app.py
 ```
 
 Then visit [http://localhost:5000](http://localhost:5000).
+
+## Deploy on Render
+
+The `deploy` branch includes a Docker image with Python, FFmpeg, Deno,
+yt-dlp's JavaScript support, and Gunicorn.
+
+1. Sign in to [Render](https://dashboard.render.com/).
+2. Select **New**, then **Blueprint**.
+3. Connect GitHub and select `MEROW-git/98-YT-DOWNLOADER`.
+4. Select the `deploy` branch if Render asks for a branch.
+5. Apply the Blueprint found in `render.yaml`.
+6. Wait for the Docker build and health check to pass.
+
+Render provides an `onrender.com` URL after the first successful deployment.
+Every later push to `deploy` triggers another deployment.
+
+The service uses temporary storage: completed downloads are streamed to the
+browser and removed afterward. Do not expose a public downloader without
+considering bandwidth, abuse prevention, and your hosting provider's terms.
 
 ## Usage
 

@@ -3,6 +3,7 @@ import re
 import shutil
 import tempfile
 import uuid
+from urllib.parse import urlparse
 
 from flask import Flask, request, jsonify, render_template, send_file, after_this_request
 import yt_dlp
@@ -11,6 +12,25 @@ app = Flask(__name__)
 
 DOWNLOAD_ROOT = os.path.join(tempfile.gettempdir(), "yt98_downloads")
 os.makedirs(DOWNLOAD_ROOT, exist_ok=True)
+
+ALLOWED_YOUTUBE_HOSTS = {"youtu.be", "youtube.com", "youtube-nocookie.com"}
+
+
+def is_youtube_url(url):
+    """Only allow public YouTube URLs when this service is internet-facing."""
+    try:
+        parsed = urlparse(url)
+        hostname = (parsed.hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+
+    if parsed.scheme not in {"http", "https"} or not hostname:
+        return False
+
+    return any(
+        hostname == allowed or hostname.endswith(f".{allowed}")
+        for allowed in ALLOWED_YOUTUBE_HOSTS
+    )
 
 
 def human_size(num_bytes):
@@ -34,6 +54,11 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/health")
+def health():
+    return jsonify({"status": "ok"})
+
+
 @app.route("/api/info", methods=["POST"])
 def api_info():
     data = request.get_json(silent=True) or {}
@@ -41,6 +66,9 @@ def api_info():
 
     if not url:
         return jsonify({"error": "Please paste a YouTube link first."}), 400
+
+    if not is_youtube_url(url):
+        return jsonify({"error": "Please enter a valid YouTube URL."}), 400
 
     ydl_opts = {
         "quiet": True,
@@ -124,6 +152,9 @@ def api_download():
     if not url or not format_id:
         return jsonify({"error": "Missing url or format_id"}), 400
 
+    if not is_youtube_url(url):
+        return jsonify({"error": "Please enter a valid YouTube URL."}), 400
+
     job_dir = os.path.join(DOWNLOAD_ROOT, uuid.uuid4().hex)
     os.makedirs(job_dir, exist_ok=True)
     outtmpl = os.path.join(job_dir, "%(title)s.%(ext)s")
@@ -166,4 +197,8 @@ def api_download():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    app.run(
+        debug=os.environ.get("FLASK_DEBUG") == "1",
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", "5000")),
+    )

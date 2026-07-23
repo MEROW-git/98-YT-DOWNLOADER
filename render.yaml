@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: tube98
+    runtime: docker
+    branch: deploy
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    maxShutdownDelaySeconds: 300
