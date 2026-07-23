@@ -4,6 +4,8 @@ A small, responsive YouTube downloader with a Windows 98-inspired interface.
 Tube98 uses Flask for the web app and
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) to inspect and download media.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/MEROW-git/98-YT-DOWNLOADER/tree/deploy)
+
 > Only download media you own or have permission to use. You are responsible
 > for complying with YouTube's Terms of Service and applicable copyright law.
 
